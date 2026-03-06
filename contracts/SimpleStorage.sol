@@ -13,13 +13,14 @@ contract SimpleStorage {
     storedValue = _initialValue;
   }
 
+//set value function
   function setValue(uint256 _newValue) public {
     if(msg.sender != owner) revert NotOwner(msg.sender);
     uint256 oldValue = storedValue;
     storedValue = _newValue;
     emit ValueChanged(_newValue, oldValue, msg.sender);
   }
-
+//get value function
   function getValue()external view returns (uint256) {
      return storedValue;
   }
